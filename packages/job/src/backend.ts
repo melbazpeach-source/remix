@@ -3,7 +3,7 @@ export type {
   ClaimDueSchedulesInput,
   DueSchedule,
   EnqueueJobInput,
-  JobBackend,
+  JobStorage,
   JobFailureInput,
   PersistedCronSchedule,
-} from './lib/backend.ts'
+} from './lib/storage.ts'
