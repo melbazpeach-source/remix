@@ -19,7 +19,9 @@ export class Session<valueData extends Data = Data, flashData extends Data = Dat
   #dirty: boolean
 
   /**
-   * @param id The session ID
+   * Creates a new `Session` with the given ID and optional initial data.
+   *
+   * @param id The session ID; a random ID is generated when omitted
    * @param initialData The initial session data
    */
   constructor(id = createSessionId(), initialData?: SessionData<valueData, flashData>) {
