@@ -4,10 +4,15 @@ import type { SessionStorage } from '@remix-run/session'
 type SessionData = ReturnType<typeof createSession>['data']
 
 export interface RedisSessionStorageClient {
+  /** Gets the value stored at the given key, or `null` if the key does not exist. */
   get(key: string): Promise<string | null> | string | null
+  /** Sets the value at the given key. */
   set(key: string, value: string): Promise<unknown> | unknown
+  /** Deletes the given key. */
   del(key: string): Promise<unknown> | unknown
+  /** Sets the value at the given key with an expiry time in seconds. */
   setEx?(key: string, ttlSeconds: number, value: string): Promise<unknown> | unknown
+  /** Sets the expiry time in seconds for the given key. */
   expire?(key: string, ttlSeconds: number): Promise<unknown> | unknown
 }
 
