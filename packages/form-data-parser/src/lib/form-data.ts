@@ -9,6 +9,12 @@ import {
  * The base class for errors thrown by the form data parser.
  */
 export class FormDataParseError extends Error {
+  /**
+   * Creates a new `FormDataParseError` with the given message.
+   *
+   * @param message The error message
+   * @param options Standard `ErrorOptions` (e.g. `cause`)
+   */
   constructor(message: string, options?: ErrorOptions) {
     super(message, options)
     this.name = 'FormDataParseError'
@@ -19,6 +25,11 @@ export class FormDataParseError extends Error {
  * An error thrown when the maximum number of files allowed in a request is exceeded.
  */
 export class MaxFilesExceededError extends FormDataParseError {
+  /**
+   * Creates a new `MaxFilesExceededError` for the given file limit.
+   *
+   * @param maxFiles The maximum number of files that was exceeded
+   */
   constructor(maxFiles: number) {
     super(`Maximum number of files exceeded: ${maxFiles}`)
     this.name = 'MaxFilesExceededError'
