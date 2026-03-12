@@ -52,6 +52,11 @@ export class RoutePattern<source extends string = string> {
   // that are instantiated directly with a source string, not for all instances of `RoutePattern`.
   // This also means that we cannot use JavaScript features like `#private` fields/methods and
   // class field initializers that rely on the constructor being run.
+  /**
+   * Creates a new `RoutePattern` by parsing the given pattern source string.
+   *
+   * @param source The pattern string (e.g. `"/users/:id"`)
+   */
   constructor(source: source) {
     let spans = split(source)
 
@@ -109,10 +114,21 @@ export class RoutePattern<source extends string = string> {
     return result
   }
 
+  /**
+   * Returns the string representation of this `RoutePattern`.
+   *
+   * @returns The string representation of this `RoutePattern`.
+   */
   toString(): string {
     return this.source
   }
 
+  /**
+   * Joins this pattern with another pattern or pattern string, merging their pathnames and search constraints.
+   *
+   * @param other The pattern or pattern string to join with
+   * @returns A new `RoutePattern` representing the combined pattern
+   */
   join<other extends string>(
     other: other | RoutePattern<other>,
   ): RoutePattern<Join<source, other>> {
@@ -132,6 +148,12 @@ export class RoutePattern<source extends string = string> {
     })
   }
 
+  /**
+   * Generates a concrete URL string by filling in pattern parameters with the given values.
+   *
+   * @param args Route params and optional search params required by the pattern
+   * @returns The fully resolved URL string
+   */
   href(...args: HrefArgs<source>): string {
     let [params, searchParams] = args
     params ??= {}
@@ -242,6 +264,12 @@ export class RoutePattern<source extends string = string> {
     }
   }
 
+  /**
+   * Tests whether a URL matches this pattern.
+   *
+   * @param url The URL to test
+   * @returns `true` if the URL matches the pattern, `false` otherwise
+   */
   test(url: string | URL): boolean {
     return this.match(url) !== null
   }

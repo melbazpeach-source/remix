@@ -12,11 +12,16 @@ import { matchSearch } from './route-pattern/match.ts'
 
 type Param = Extract<PartPatternToken, { type: ':' | '*' }>
 
+/**
+ * A `Matcher` that stores patterns in a trie for efficient URL matching.
+ */
 export class TrieMatcher<data = unknown> implements Matcher<data> {
   readonly ignoreCase: boolean
   trie: Trie<data>
 
   /**
+   * Creates a new `TrieMatcher`.
+   *
    * @param options Constructor options
    * @param options.ignoreCase When `true`, pathname matching is case-insensitive for all patterns. Defaults to `false`.
    */

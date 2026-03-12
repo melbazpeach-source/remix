@@ -105,9 +105,17 @@ type HrefErrorDetails =
       pattern: RoutePattern
     }
 
+/**
+ * An error thrown when a URL cannot be generated from a `RoutePattern` due to missing or invalid parameters.
+ */
 export class HrefError extends Error {
   details: HrefErrorDetails
 
+  /**
+   * Creates a new `HrefError` with the given error details.
+   *
+   * @param details Structured information describing why href generation failed
+   */
   constructor(details: HrefErrorDetails) {
     let message = HrefError.message(details)
 
@@ -116,6 +124,12 @@ export class HrefError extends Error {
     this.details = details
   }
 
+  /**
+   * Formats an `HrefErrorDetails` object into a human-readable error message string.
+   *
+   * @param details Structured information describing why href generation failed
+   * @returns A human-readable error message
+   */
   static message(details: HrefErrorDetails): string {
     let pattern = details.pattern.toString()
 

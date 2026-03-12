@@ -88,11 +88,21 @@ type ParseErrorType =
   | 'dangling escape'
   | 'invalid protocol'
 
+/**
+ * An error thrown when a route pattern string cannot be parsed due to invalid syntax.
+ */
 export class ParseError extends Error {
   type: ParseErrorType
   source: string
   index: number
 
+  /**
+   * Creates a new `ParseError` for an invalid pattern at the given position.
+   *
+   * @param type The category of parse error encountered
+   * @param source The full pattern string being parsed
+   * @param index The character index in `source` where the error occurred
+   */
   constructor(type: ParseErrorType, source: string, index: number) {
     let underline = ' '.repeat(index) + '^'
     let message = `${type}\n\n${source}\n${underline}`

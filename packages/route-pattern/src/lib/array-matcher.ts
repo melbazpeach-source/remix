@@ -2,11 +2,16 @@ import { RoutePattern } from './route-pattern.ts'
 import type { Match, Matcher } from './matcher.ts'
 import * as Specificity from './specificity.ts'
 
+/**
+ * A `Matcher` that stores patterns in an array and finds the best match by iterating over all of them.
+ */
 export class ArrayMatcher<data> implements Matcher<data> {
   readonly ignoreCase: boolean
   #patterns: Array<{ pattern: RoutePattern; data: data }> = []
 
   /**
+   * Creates a new `ArrayMatcher`.
+   *
    * @param options Constructor options
    * @param options.ignoreCase When `true`, pathname matching is case-insensitive for all patterns. Defaults to `false`.
    */
