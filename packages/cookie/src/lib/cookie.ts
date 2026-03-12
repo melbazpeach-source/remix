@@ -65,6 +65,8 @@ export class Cookie implements CookieProperties {
   #secure: boolean | undefined
 
   /**
+   * Creates a new `Cookie` with the given name and options.
+   *
    * @param name The name of the cookie
    * @param options Options for the cookie
    */
