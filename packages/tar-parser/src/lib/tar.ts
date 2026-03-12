@@ -17,6 +17,8 @@ const TarBlockSize = 512
  */
 export class TarParseError extends Error {
   /**
+   * Creates a new `TarParseError` with the given message.
+   *
    * @param message The error message
    */
   constructor(message: string) {
@@ -233,6 +235,8 @@ export class TarParser {
   #options?: TarParserOptions
 
   /**
+   * Creates a new `TarParser` with the given options.
+   *
    * @param options Options that control how the tar archive is parsed
    */
   constructor(options?: TarParserOptions) {
@@ -457,6 +461,8 @@ export class TarEntry {
   #bodyUsed = false
 
   /**
+   * Creates a new `TarEntry` from a parsed header and a body stream.
+   *
    * @param header The header info for this entry
    * @param body The entry's content as a stream
    */
