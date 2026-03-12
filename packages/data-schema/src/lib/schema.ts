@@ -129,6 +129,15 @@ type IssueDescriptor = {
   values?: Record<string, unknown>
 }
 
+/**
+ * Creates a new `Schema` from a raw validator function.
+ *
+ * The validator receives the raw input and a context object carrying the current path and parse
+ * options, and must return a `ValidationResult`.
+ *
+ * @param validator A function that validates a value and returns a `ValidationResult`
+ * @returns A `Schema` with `pipe`, `refine`, and `~run` methods attached
+ */
 export function createSchema<input, output>(
   validator: (
     value: unknown,
@@ -272,6 +281,13 @@ function createIssueFromContext(context: ValidationContext, descriptor: IssueDes
   return createIssue(message, path)
 }
 
+/**
+ * Creates a validation `Issue` with the given message and optional path.
+ *
+ * @param message The human-readable issue message
+ * @param path The path to the failing location in the input, or `undefined` for root-level issues
+ * @returns An `Issue` object, omitting `path` when it is empty or absent
+ */
 export function createIssue(message: string, path: Issue['path']): Issue {
   return !path || path.length === 0 ? { message } : { message, path }
 }
@@ -1076,8 +1092,10 @@ export class ValidationError extends Error {
   issues: ReadonlyArray<Issue>
 
   /**
+   * Creates a new `ValidationError` with the given issues and optional message.
+   *
    * @param issues The issues produced by schema validation
-   * @param message Optional error message (defaults to "Validation failed")
+   * @param message Optional error message (defaults to `"Validation failed"`)
    */
   constructor(issues: ReadonlyArray<Issue>, message = 'Validation failed') {
     super(message)
