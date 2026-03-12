@@ -13,6 +13,8 @@ import { readStream } from './read-stream.ts'
  */
 export class MultipartParseError extends Error {
   /**
+   * Creates a new `MultipartParseError` with the given message.
+   *
    * @param message The error message
    */
   constructor(message: string) {
@@ -26,6 +28,8 @@ export class MultipartParseError extends Error {
  */
 export class MaxHeaderSizeExceededError extends MultipartParseError {
   /**
+   * Creates a new `MaxHeaderSizeExceededError` for the given header size limit.
+   *
    * @param maxHeaderSize The maximum header size that was exceeded
    */
   constructor(maxHeaderSize: number) {
@@ -39,6 +43,8 @@ export class MaxHeaderSizeExceededError extends MultipartParseError {
  */
 export class MaxFileSizeExceededError extends MultipartParseError {
   /**
+   * Creates a new `MaxFileSizeExceededError` for the given file size limit.
+   *
    * @param maxFileSize The maximum file size that was exceeded
    */
   constructor(maxFileSize: number) {
@@ -174,6 +180,8 @@ export class MultipartParser {
   #contentLength = 0
 
   /**
+   * Creates a new `MultipartParser` with the given boundary and options.
+   *
    * @param boundary The boundary string used to separate parts
    * @param options Options for the parser
    */
@@ -423,6 +431,8 @@ export class MultipartPart {
   #headers?: Headers
 
   /**
+   * Creates a new `MultipartPart` from raw header bytes and content chunks.
+   *
    * @param header The raw header bytes
    * @param content The content chunks
    */
