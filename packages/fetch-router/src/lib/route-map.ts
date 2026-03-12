@@ -29,6 +29,8 @@ export class Route<
   readonly pattern: RoutePattern<pattern>
 
   /**
+   * Creates a new `Route` with the given method and pattern.
+   *
    * @param method The HTTP method this route matches
    * @param pattern The pattern this route matches
    */
