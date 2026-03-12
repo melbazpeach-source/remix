@@ -54,6 +54,8 @@ export class LazyBlob {
   readonly #content: BlobContent
 
   /**
+   * Creates a new `LazyBlob` from blob parts or a lazy content source.
+   *
    * @param parts The blob parts or lazy content
    * @param options Options for the blob
    */
@@ -219,6 +221,8 @@ export class LazyFile {
   readonly webkitRelativePath = ''
 
   /**
+   * Creates a new `LazyFile` from file parts or a lazy content source.
+   *
    * @param parts The file parts or lazy content
    * @param name The name of the file
    * @param options Options for the file
